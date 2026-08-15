@@ -1,0 +1,72 @@
+name: Build Tokantranoko APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+
+permissions:
+  contents: read
+
+jobs:
+  build-apk:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Récupérer le projet
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Installer Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+
+      - name: Installer les dépendances JavaScript
+        run: npm install
+
+      - name: Vérifier TypeScript
+        run: npm run check
+
+      - name: Construire l'application web
+        run: npm run build
+
+      - name: Préparer Android si nécessaire
+        shell: bash
+        run: |
+          if [ ! -f android/gradlew ]; then
+            npx cap add android
+          fi
+          npx cap sync android
+
+      - name: Rendre Gradle exécutable
+        run: chmod +x android/gradlew
+
+      - name: Compiler l'APK
+        working-directory: android
+        run: ./gradlew assembleDebug --no-daemon
+
+      - name: Préparer le nom de l'APK
+        shell: bash
+        run: |
+          mkdir -p release
+          cp android/app/build/outputs/apk/debug/app-debug.apk release/Tokantranoko-1.0.apk
+
+      - name: Publier l'APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Tokantranoko-1.0-APK
+          path: release/Tokantranoko-1.0.apk
+          if-no-files-found: error
+          retention-days: 30
