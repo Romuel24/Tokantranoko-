@@ -65,9 +65,9 @@ button { cursor: pointer; }
 .shopping-summary span { color: #6f7d89; font-size: 11px; }
 .shopping-summary strong { font-size: 18px; }
 .shopping-summary .status { grid-column: 1 / -1; justify-self: start; }
-.success { background: #e7f6ef !important; color: #176b4a !important; }
-.warning { background: #fff3d7 !important; color: #8a5b00 !important; }
-.danger { background: #feeceb !important; color: #a5281e !important; }
+.status.success, .buy-result.success { background: #e7f6ef !important; color: #176b4a !important; }
+.status.warning, .buy-result.warning { background: #fff3d7 !important; color: #8a5b00 !important; }
+.status.danger, .buy-result.danger { background: #feeceb !important; color: #a5281e !important; }
 .buy-result { display: grid; gap: 5px; margin-top: 12px; padding: 14px; border-radius: 15px; }
 .buy-result strong { font-size: 16px; }
 .buy-result span { font-size: 12px; }
