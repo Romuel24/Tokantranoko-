@@ -30,7 +30,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-          cache: gradle
 
       - name: Installer les dépendances JavaScript
         run: npm install
